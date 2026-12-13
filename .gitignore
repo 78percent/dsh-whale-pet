@@ -13,3 +13,9 @@ node_modules/
 
 # awesome-dsh submission checkout (local only, ~80 MB)
 .awesome-dsh-plugin-submit/
+
+# Desktop companion build outputs
+desktop/build/
+desktop/dist/
+desktop/dsh-bridge/lib/client.js
+release/
