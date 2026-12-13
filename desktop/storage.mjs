@@ -11,6 +11,7 @@ export async function createStorage(dataDir) {
   try {
     const saved = JSON.parse(await readFile(configPath, 'utf8'));
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Invalid settings file');
+    // Desktop companion mode has no DSH host balance service or single-session scope.
     config = { ...config, ...saved, pet: { ...config.pet, ...saved.pet, meter: false, scope: 'any' } };
   } catch (error) {
     if (error.code !== 'ENOENT') throw new Error(`无法读取设置，原文件已保留：${configPath}\n${error.message}`);
@@ -69,7 +70,11 @@ export async function createStorage(dataDir) {
       if (!['.webm', '.mp4'].includes(ext) || !info.isFile()) throw new Error('仅支持 WebM / MP4 文件');
       if (info.size > 64 * 1024 * 1024) throw new Error('每个动作文件最大 64 MB');
       if (bytes + info.size > 512 * 1024 * 1024) throw new Error('自定义动作总容量最多 512 MB');
-      const name = path.basename(file, path.extname(file)).slice(0, 130);
+      const rawName = path.basename(file, path.extname(file));
+      const cleanName = rawName.replace(/[\x00-\x1f/\\"*?:<>|%#]+/g, '-').replace(/^\.+/, '').slice(0, 130).trim();
+      const name = !cleanName || cleanName === '.' || cleanName === '..' || cleanName.startsWith('.upload-')
+        ? `action-${randomUUID().slice(0, 6)}`
+        : cleanName;
       let dest = path.join(actionsDir, `${name}${ext}`);
       try { await copyFile(file, dest, 1); }
       catch (error) {

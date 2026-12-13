@@ -7,6 +7,7 @@ const UNKNOWN_AFTER = 120_000;
 const BRIDGE_TIMEOUT = 45_000;
 const ERROR_DISPLAY = 5_000;
 const MIN_DISPLAY = 1_200;
+const MAX_SESSIONS = 128;
 
 function identifier(value) {
   return typeof value === 'string' && value.length > 0 && value.length <= 512 ? value : undefined;
@@ -174,6 +175,16 @@ export function createActivityStore() {
     const key = `${event.source}\0${sessionId}`;
     let session = sessions.get(key);
     if (!session) {
+      if (sessions.size >= MAX_SESSIONS) {
+        let victimKey = null, victimAt = Infinity, victimEnded = false;
+        for (const [k, s] of sessions) {
+          const ended = s.endedAt > 0;
+          if ((ended && !victimEnded) || (ended === victimEnded && s.lastSeen < victimAt)) {
+            victimKey = k; victimAt = s.lastSeen; victimEnded = ended;
+          }
+        }
+        if (victimKey) sessions.delete(victimKey);
+      }
       session = { source: event.source, id: sessionId, client: event.client, lastSeen: at,
         endedAt: 0, unknown: false, turns: new Map(), lastError: 0 };
       sessions.set(key, session);
@@ -187,7 +198,7 @@ export function createActivityStore() {
     if (event.kind === 'session_end') {
       session.endedAt = at;
       for (const turn of session.turns.values()) {
-        turn.active = false; turn.closed = true; turn.closedAt = at; turn.tools.clear(); turn.waits.clear();
+        turn.active = false; turn.closed = true; turn.closedAt = at; turn.tools.clear(); turn.waits.clear(); turn.finishedTools.clear();
       }
       publish();
       return true;
@@ -257,7 +268,7 @@ export function createActivityStore() {
         break;
       case 'done':
       case 'interrupt':
-        turn.active = false; turn.closed = true; turn.closedAt = at; turn.waits.clear(); turn.tools.clear();
+        turn.active = false; turn.closed = true; turn.closedAt = at; turn.waits.clear(); turn.tools.clear(); turn.finishedTools.clear();
         break;
     }
     publish();
