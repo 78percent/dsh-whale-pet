@@ -1,8 +1,46 @@
-# WhalePet Desktop（Windows 独立桌面版）
+<div align="center">
 
-基于 [luweiyabo/dsh-whale-pet](https://github.com/luweiyabo/dsh-whale-pet) 适配的 Windows 独立桌宠，不打开浏览器也能让大肥鱼常驻桌面。
+<img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/assets/plugin-logo.png" width="180" alt="WhalePet Desktop Logo">
 
-本桌面端由社区独立维护（非官方预览版，与 DSH Desktop 不同），角色素材和核心播放逻辑来自上游，桌面版负责 Windows 透明置顶窗口、系统托盘以及多工具状态接入。
+# WhalePet Desktop
+
+让大肥鱼住进 Windows 桌面：感知 Codex、Claude Code 与 DeepSeek Harness 工作状态，不打开浏览器也能陪你写代码。
+
+[![GitHub Release](https://img.shields.io/github/v/release/78percent/dsh-whale-pet-desktop?style=flat-square&logo=github&label=release)](https://github.com/78percent/dsh-whale-pet-desktop/releases)
+[![GitHub Downloads](https://img.shields.io/github/downloads/78percent/dsh-whale-pet-desktop/total?style=flat-square&logo=github&label=downloads)](https://github.com/78percent/dsh-whale-pet-desktop/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/78percent/dsh-whale-pet-desktop?style=flat-square&logo=github)](https://github.com/78percent/dsh-whale-pet-desktop/stargazers)
+[![GitHub Issues](https://img.shields.io/github/issues/78percent/dsh-whale-pet-desktop?style=flat-square&logo=github)](https://github.com/78percent/dsh-whale-pet-desktop/issues)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-0078D6?style=flat-square&logo=windows&logoColor=white)](#支持范围)
+[![Electron](https://img.shields.io/badge/Electron-Desktop-47848F?style=flat-square&logo=electron&logoColor=white)](#从源码构建)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](../LICENSE)
+[![Upstream](https://img.shields.io/badge/Upstream-dsh--whale--pet-2f81f7?style=flat-square)](https://github.com/luweiyabo/dsh-whale-pet)
+
+[动作预览](#动作预览) · [支持范围](#支持范围) · [快速上手](#快速上手) · [接入 AI 工具](#接入-ai-工具) · [从源码构建](#从源码构建) · [许可与版权](#许可与版权)
+
+</div>
+
+本桌面端基于 [luweiyabo/dsh-whale-pet](https://github.com/luweiyabo/dsh-whale-pet) 适配，由社区独立维护（非官方预览版，与 DSH Desktop 不同）。角色素材、95 个透明动画与核心播放逻辑来自上游，桌面版负责 Windows 透明置顶窗口、系统托盘以及多工具状态接入。
+
+## 动作预览
+
+内置上游全部 **16 个分类、95 个透明动画**，悬停可看动作名（[查看完整 95 个动作展示](https://github.com/luweiyabo/dsh-whale-pet#动作展示)）：
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/idle/breathing.gif" width="150" alt="待机呼吸休闲" title="待机呼吸休闲">
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/work/coding.gif" width="150" alt="写代码" title="写代码">
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/work/deep_thought.gif" width="150" alt="深度思考碎碎念" title="深度思考碎碎念">
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/work/taking_notes.gif" width="150" alt="轻快记录文字" title="轻快记录文字">
+  <br>
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/clicks/happy_hop.gif" width="150" alt="开心跃动" title="开心跃动">
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/clicks/shy_surprise.gif" width="150" alt="害羞惊讶" title="害羞惊讶">
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/clicks/tsundere_pout.gif" width="150" alt="傲娇生气" title="傲娇生气">
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/clicks/cheerful_wave.gif" width="150" alt="元气挥手" title="元气挥手">
+  <br>
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/moves/floating_steps.gif" width="150" alt="原地漂浮踏步" title="原地漂浮踏步">
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/moves/crab_walk.gif" width="150" alt="螃蟹走路" title="螃蟹走路">
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/moves/target_point_run.gif" width="150" alt="预备姿势奔跑" title="预备姿势奔跑">
+  <img src="https://raw.githubusercontent.com/luweiyabo/dsh-whale-pet/main/docs/images/actions/drag/dragged_in_midair.gif" width="150" alt="被鼠标拖拽悬空反馈" title="被鼠标拖拽悬空反馈">
+</div>
 
 ## 支持范围
 
